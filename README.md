@@ -1,3 +1,25 @@
+# Connection and property-inspector recovery
+
+This contribution fixes inspectors stuck at `Loading property inspector...`,
+initializes already-connected devices from Stream Deck startup information, and
+preserves action registrations across repeated lifecycle notifications.
+
+Discord authentication first tries a cached access token, with bounded OAuth
+transfer stalls and protection against overlapping handshakes. The inspector
+shows connection status and failure explanations in Arabic, plus an
+`إعادة الاتصال / Reconnect` button, without rebuilding the editable form.
+
+The original plugin identity, author, project links, profiles and version remain
+unchanged. The helper libraries are vendored at the original pinned revisions;
+see their `UPSTREAM.txt` files for provenance and local changes.
+
+Validation: `npm ci` then `npm test`. The Windows workflow additionally builds
+and deploys the native plugin, exercises startup-device and reconnect recovery
+through a fake Stream Deck WebSocket, and probes cached authentication against
+an isolated fake Discord IPC server. Do not commit credentials or OAuth files.
+
+---
+
 # Development ended
 
 # Stream Deck Discord Volume Mixer

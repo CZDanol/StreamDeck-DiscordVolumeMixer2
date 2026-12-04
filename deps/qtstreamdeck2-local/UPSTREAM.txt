@@ -1,0 +1,11 @@
+Vendored from https://github.com/CZDanol/QtStreamDeck2
+Commit: efe5ba014b34a7cfdf99cbbd29d92ac739117f2e
+License: GPL-3.0 (see LICENSE)
+
+This fork vendors the previously pinned submodule so that the native inspector
+request handler and matching browser script ship together. Local changes:
+explicit inspector-body requests, retry delays, socket reconnection, safe
+message dispatch, connection status text, startup-device initialization, and
+preserving action registrations across repeated lifecycle notifications.
+Diagnostics record routing metadata without settings or HTML payloads.
+Other files are unchanged.
