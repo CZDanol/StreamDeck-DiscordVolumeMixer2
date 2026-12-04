@@ -1,34 +1,26 @@
-# Maintenance fork
+# Connection and property-inspector recovery
 
-This fork maintains Danol's Discord Volume Mixer. Version **2.0.1.12** includes live
-Arabic connection status and an explanation when connection fails, with a
-**إعادة الاتصال / Reconnect** button at the top of the inspector. Reconnecting keeps Stream Deck
-running, preserves settings, and prevents overlapping attempts. Status updates
-do not rebuild the form or interrupt editing.
+This contribution fixes inspectors stuck at `Loading property inspector...`,
+initializes already-connected devices from Stream Deck startup information, and
+preserves action registrations across repeated lifecycle notifications.
 
-Version **2.0.1.10** fixes
-the property inspector getting stuck at `Loading property inspector...` and
-avoids refreshing a valid Discord access token on every reconnect.
+Discord authentication first tries a cached access token, with bounded OAuth
+transfer stalls and protection against overlapping handshakes. The inspector
+shows connection status and failure explanations in Arabic, plus an
+`إعادة الاتصال / Reconnect` button, without rebuilding the editable form.
 
-The inspector now explicitly requests its settings, retries missing responses,
-and reconnects its Stream Deck socket. Already-connected devices are initialized
-from startup information, and repeated lifecycle events preserve their actions.
-OAuth requests have a transfer timeout,
-and overlapping connection attempts are blocked while a handshake is running.
+The original plugin identity, author, project links, profiles and version remain
+unchanged. The helper libraries are vendored at the original pinned revisions;
+see their `UPSTREAM.txt` files for provenance and local changes.
 
-The original actions, UUIDs, profiles, credentials, and dial controls are kept.
-The two Qt helper libraries are vendored at their original pinned commits;
-their `UPSTREAM.txt` files record provenance and modifications.
+Validation: `npm ci` then `npm test`. The Windows workflow additionally builds
+and deploys the native plugin, exercises startup-device and reconnect recovery
+through a fake Stream Deck WebSocket, and probes cached authentication against
+an isolated fake Discord IPC server. Do not commit credentials or OAuth files.
 
-Run `npm ci` and `npm test` for inspector recovery tests. The Windows workflow
-also compiles the native plugin, deploys Qt, tests recovery without an initial
-inspector appearance event, and produces a plugin ZIP. Installation requires
-closing Stream Deck and backing up the existing plugin folder before replacing
-it. Do not put `discordOauth.json`, credentials, or diagnostic logs in this repo.
+---
 
-## Original project documentation
-
-The original maintainer ended development. The original documentation follows.
+# Development ended
 
 # Stream Deck Discord Volume Mixer
 **Version 2 is not yet officially released on the marketplace (it's in the testing phase for now). You can however download it manually from the releases section in this repository.**
